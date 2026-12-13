@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import org.spongepowered.asm.mixin.Final;
@@ -26,7 +27,7 @@ public class LoadingOverlayMixin {
     @Unique private boolean soundPlayed = false;
 
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    private void drawProceduralPokeball(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void drawProceduralPokeball(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
         if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("animated-mojang-logo")) return;
         if (isRendering) return;
 
@@ -63,7 +64,7 @@ public class LoadingOverlayMixin {
             // Sound Logic
             if (config.playCatchSound && progress >= 0.9 && !soundPlayed) {
                 Identifier soundId = Identifier.fromNamespaceAndPath("pokeloader", "pokeball_catch");
-                this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(soundId), 1.0F));
+                this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvent.createVariableRangeEvent(soundId)), 1.0F, 1.0F)) ;
                 soundPlayed = true;
             }
 

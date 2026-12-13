@@ -34,18 +34,17 @@ loom {
 }
 
 dependencies {
-	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-	// Fabric API. This is technically optional, but you probably want it anyway.
+	// Fabric API.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    // Mod Menu
-    implementation "maven.modrinth:mOgUt4GM:lcxkZSq6"
+    // Mod Menu (The modrinth maven impl is temporary since the rc.1 for 26.4 isn't on their Maven repo yet)
+    implementation "maven.modrinth:mOgUt4GM:hlDwy5VJ"
 
     // Yet Another Config Lib (YACL)
-    implementation "maven.modrinth:1eAoo2KR:s9SjoFu1"
+    implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
 }
 
 processResources {
@@ -58,7 +57,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.release = 25
 }
 
 java {
