@@ -40,8 +40,8 @@ dependencies {
 	// Fabric API.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    // Mod Menu (The modrinth maven impl is temporary since the rc.1 for 26.4 isn't on their Maven repo yet)
-    implementation "maven.modrinth:mOgUt4GM:hlDwy5VJ"
+    // Mod Menu
+	implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
     // Yet Another Config Lib (YACL)
     implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
